@@ -32,3 +32,8 @@
 - Tool: Claude Code
 - Task: Add the AWS SAM template and config that deploy GetFolloweesLambda behind a POST /followee/list endpoint, a "layer" script that copies node_modules into the Lambda layer folder, and ignore rules for the layer and SAM build folders.
 - Review: TODO
+
+## 2026-11-25: tweeter-web/src/network/ClientCommunicator.ts (new file), tweeter-web/src/network/ServerFacade.ts (new file)
+- Tool: Claude Code
+- Task: Add ClientCommunicator, which posts a JSON request to the server, and ServerFacade, which calls the get-followees endpoint and converts the response into User objects.
+- Review: TODO
