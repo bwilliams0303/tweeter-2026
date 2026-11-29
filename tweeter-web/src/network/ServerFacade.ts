@@ -16,17 +16,31 @@ export class ServerFacade {
   public async getMoreFollowees(
     request: PagedItemRequest<UserDto>
   ): Promise<[User[], boolean]> {
+    return this.getMoreUsers(request, "/followee/list", "No followees found");
+  }
+
+  public async getMoreFollowers(
+    request: PagedItemRequest<UserDto>
+  ): Promise<[User[], boolean]> {
+    return this.getMoreUsers(request, "/follower/list", "No followers found");
+  }
+
+  private async getMoreUsers(
+    request: PagedItemRequest<UserDto>,
+    endpoint: string,
+    noItemsMessage: string
+  ): Promise<[User[], boolean]> {
     const response = await this.clientCommunicator.doPost<
       PagedItemRequest<UserDto>,
       PagedItemResponse<UserDto>
-    >(request, "/followee/list");
+    >(request, endpoint);
 
     if (!response.success) {
       throw new Error(response.message ?? undefined);
     }
 
     if (response.items === null) {
-      throw new Error("No followees found");
+      throw new Error(noItemsMessage);
     }
 
     const users = response.items.map((userDto) => User.fromDto(userDto) as User);

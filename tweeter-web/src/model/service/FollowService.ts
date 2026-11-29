@@ -17,13 +17,9 @@ export class FollowService implements Service {
     pageSize: number,
     lastItem: User | null
   ): Promise<[User[], boolean]> {
-    const request: PagedItemRequest<UserDto> = {
-      token: authToken.token,
-      userAlias: userAlias,
-      pageSize: pageSize,
-      lastItem: lastItem === null ? null : lastItem.dto,
-    };
-    return this.serverFacade.getMoreFollowees(request);
+    return this.serverFacade.getMoreFollowees(
+      this.createPagedUserRequest(authToken, userAlias, pageSize, lastItem)
+    );
   }
 
   public async loadMoreFollowers(
@@ -32,7 +28,23 @@ export class FollowService implements Service {
     pageSize: number,
     lastItem: User | null
   ): Promise<[User[], boolean]> {
-    return FakeData.instance.getPageOfUsers(lastItem, pageSize, userAlias);
+    return this.serverFacade.getMoreFollowers(
+      this.createPagedUserRequest(authToken, userAlias, pageSize, lastItem)
+    );
+  }
+
+  private createPagedUserRequest(
+    authToken: AuthToken,
+    userAlias: string,
+    pageSize: number,
+    lastItem: User | null
+  ): PagedItemRequest<UserDto> {
+    return {
+      token: authToken.token,
+      userAlias: userAlias,
+      pageSize: pageSize,
+      lastItem: lastItem === null ? null : lastItem.dto,
+    };
   }
 
   public async getIsFollowerStatus(

@@ -47,3 +47,8 @@
 - Tool: Claude Code
 - Task: Add the server side of get-followers: a loadMoreFollowers method that shares its paging logic with loadMoreFollowees, a GetFollowersLambda handler, and a POST /follower/list endpoint in the SAM template.
 - Review: TODO
+
+## 2026-11-29: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/FollowService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client load followers from the server's /follower/list endpoint: add getMoreFollowers to ServerFacade and switch loadMoreFollowers to it, sharing the common logic with the followee versions.
+- Review: TODO
