@@ -8,6 +8,23 @@ export class FollowService {
     pageSize: number,
     lastItem: UserDto | null
   ): Promise<[UserDto[], boolean]> {
+    return this.getPageOfUserDtos(userAlias, pageSize, lastItem);
+  }
+
+  public async loadMoreFollowers(
+    token: string,
+    userAlias: string,
+    pageSize: number,
+    lastItem: UserDto | null
+  ): Promise<[UserDto[], boolean]> {
+    return this.getPageOfUserDtos(userAlias, pageSize, lastItem);
+  }
+
+  private getPageOfUserDtos(
+    userAlias: string,
+    pageSize: number,
+    lastItem: UserDto | null
+  ): [UserDto[], boolean] {
     const [users, hasMore] = FakeData.instance.getPageOfUsers(
       User.fromDto(lastItem),
       pageSize,

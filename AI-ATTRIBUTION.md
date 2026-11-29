@@ -26,19 +26,24 @@
 ## 2026-11-24: tweeter-server/src/model/service/FollowService.ts (new file), tweeter-server/src/lambda/follow/GetFolloweesLambda.ts (new file), tweeter-server/src/temp.ts (deleted)
 - Tool: Claude Code
 - Task: Add a server FollowService that returns a page of followees as UserDtos from FakeData, and a get-followees Lambda handler that delegates to it. Remove the temporary source file.
-- Review: TODO
+- Review: ✅
 
 ## 2026-11-25: tweeter-server/template.yaml (new file), tweeter-server/samconfig.toml (new file), tweeter-server/package.json (modified), tweeter-server/.gitignore (modified)
 - Tool: Claude Code
 - Task: Add the AWS SAM template and config that deploy GetFolloweesLambda behind a POST /followee/list endpoint, a "layer" script that copies node_modules into the Lambda layer folder, and ignore rules for the layer and SAM build folders.
-- Review: TODO
+- Review: ✅
 
 ## 2026-11-25: tweeter-web/src/network/ClientCommunicator.ts (new file), tweeter-web/src/network/ServerFacade.ts (new file)
 - Tool: Claude Code
 - Task: Add ClientCommunicator, which posts a JSON request to the server, and ServerFacade, which calls the get-followees endpoint and converts the response into User objects.
-- Review: TODO
+- Review: ✅
 
 ## 2026-11-29: tweeter-web/src/model/service/FollowService.ts (modified)
 - Tool: Claude Code
 - Task: Make the client FollowService load followees from the deployed server through ServerFacade instead of FakeData.
+- Review: ✅
+
+## 2026-11-29: tweeter-server/src/model/service/FollowService.ts (modified), tweeter-server/src/lambda/follow/GetFollowersLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of get-followers: a loadMoreFollowers method that shares its paging logic with loadMoreFollowees, a GetFollowersLambda handler, and a POST /follower/list endpoint in the SAM template.
 - Review: TODO
