@@ -1,14 +1,29 @@
-import { AuthToken, FakeData, User } from "tweeter-shared";
+import {
+  AuthToken,
+  FakeData,
+  PagedItemRequest,
+  User,
+  UserDto,
+} from "tweeter-shared";
+import { ServerFacade } from "../../network/ServerFacade";
 import { Service } from "./Service";
 
 export class FollowService implements Service {
+  private serverFacade = new ServerFacade();
+
   public async loadMoreFollowees(
     authToken: AuthToken,
     userAlias: string,
     pageSize: number,
     lastItem: User | null
   ): Promise<[User[], boolean]> {
-    return FakeData.instance.getPageOfUsers(lastItem, pageSize, userAlias);
+    const request: PagedItemRequest<UserDto> = {
+      token: authToken.token,
+      userAlias: userAlias,
+      pageSize: pageSize,
+      lastItem: lastItem === null ? null : lastItem.dto,
+    };
+    return this.serverFacade.getMoreFollowees(request);
   }
 
   public async loadMoreFollowers(

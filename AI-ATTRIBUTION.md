@@ -37,3 +37,8 @@
 - Tool: Claude Code
 - Task: Add ClientCommunicator, which posts a JSON request to the server, and ServerFacade, which calls the get-followees endpoint and converts the response into User objects.
 - Review: TODO
+
+## 2026-11-29: tweeter-web/src/model/service/FollowService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client FollowService load followees from the deployed server through ServerFacade instead of FakeData.
+- Review: TODO
