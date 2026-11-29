@@ -52,3 +52,8 @@
 - Tool: Claude Code
 - Task: Make the client load followers from the server's /follower/list endpoint: add getMoreFollowers to ServerFacade and switch loadMoreFollowers to it, sharing the common logic with the followee versions.
 - Review: TODO
+
+## 2026-11-29: tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Rename the JSON field in the 400, 401 and 500 response templates from "error" to "errorMessage" so the server's error body matches what ClientCommunicator reads.
+- Review: TODO
