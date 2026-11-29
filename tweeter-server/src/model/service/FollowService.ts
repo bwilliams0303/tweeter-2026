@@ -36,6 +36,29 @@ export class FollowService {
     return FakeData.instance.isFollower();
   }
 
+  public async follow(
+    token: string,
+    userToFollow: UserDto
+  ): Promise<[followerCount: number, followeeCount: number]> {
+    return this.getFollowCounts(token, userToFollow);
+  }
+
+  public async unfollow(
+    token: string,
+    userToUnfollow: UserDto
+  ): Promise<[followerCount: number, followeeCount: number]> {
+    return this.getFollowCounts(token, userToUnfollow);
+  }
+
+  private async getFollowCounts(
+    token: string,
+    user: UserDto
+  ): Promise<[followerCount: number, followeeCount: number]> {
+    const followerCount = await this.getFollowerCount(token, user);
+    const followeeCount = await this.getFolloweeCount(token, user);
+    return [followerCount, followeeCount];
+  }
+
   private getPageOfUserDtos(
     userAlias: string,
     pageSize: number,

@@ -13,6 +13,7 @@ export type { TweeterResponse } from "./model/net/response/TweeterResponse";
 export type { PagedItemResponse } from "./model/net/response/PagedItemResponse";
 export type { CountResponse } from "./model/net/response/CountResponse";
 export type { IsFollowerResponse } from "./model/net/response/IsFollowerResponse";
+export type { FollowCountsResponse } from "./model/net/response/FollowCountsResponse";
 
 // All classes that should be avaialble to other modules need to exported here. export * does not work when 
 // uploading to lambda. Instead we have to list each export.

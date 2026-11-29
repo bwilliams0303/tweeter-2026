@@ -77,3 +77,8 @@
 - Tool: Claude Code
 - Task: Add the server side of the is-follower check: IsFollowerRequest and IsFollowerResponse types, a getIsFollowerStatus service method, a GetIsFollowerStatusLambda handler, and a POST /follow/status endpoint in the SAM template.
 - Review: TODO
+
+## 2026-11-29: tweeter-shared/src/model/net/response/FollowCountsResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/FollowService.ts (modified), tweeter-server/src/lambda/follow/FollowLambda.ts (new file), tweeter-server/src/lambda/follow/UnfollowLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of follow and unfollow: a FollowCountsResponse type, follow and unfollow service methods that return the follower and followee counts, FollowLambda and UnfollowLambda handlers, and POST /follow/create and /follow/delete endpoints in the SAM template.
+- Review: TODO
