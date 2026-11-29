@@ -46,14 +46,19 @@
 ## 2026-11-29: tweeter-server/src/model/service/FollowService.ts (modified), tweeter-server/src/lambda/follow/GetFollowersLambda.ts (new file), tweeter-server/template.yaml (modified)
 - Tool: Claude Code
 - Task: Add the server side of get-followers: a loadMoreFollowers method that shares its paging logic with loadMoreFollowees, a GetFollowersLambda handler, and a POST /follower/list endpoint in the SAM template.
-- Review: TODO
+- Review: ✅
 
 ## 2026-11-29: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/FollowService.ts (modified)
 - Tool: Claude Code
 - Task: Make the client load followers from the server's /follower/list endpoint: add getMoreFollowers to ServerFacade and switch loadMoreFollowers to it, sharing the common logic with the followee versions.
-- Review: TODO
+- Review: ✅
 
 ## 2026-11-29: tweeter-server/template.yaml (modified)
 - Tool: Claude Code
 - Task: Rename the JSON field in the 400, 401 and 500 response templates from "error" to "errorMessage" so the server's error body matches what ClientCommunicator reads.
-- Review: TODO
+- Review: ✅
+
+## 2026-11-29: tweeter-shared/src/model/net/request/UserRequest.ts (new file), tweeter-shared/src/model/net/response/CountResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/FollowService.ts (modified), tweeter-server/src/lambda/follow/GetFolloweeCountLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of get-followee-count: UserRequest and CountResponse types, a getFolloweeCount service method, a GetFolloweeCountLambda handler, and a POST /followee/count endpoint in the SAM template.
+- Review: ✅

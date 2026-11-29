@@ -20,6 +20,10 @@ export class FollowService {
     return this.getPageOfUserDtos(userAlias, pageSize, lastItem);
   }
 
+  public async getFolloweeCount(token: string, user: UserDto): Promise<number> {
+    return FakeData.instance.getFolloweeCount(user.alias);
+  }
+
   private getPageOfUserDtos(
     userAlias: string,
     pageSize: number,
