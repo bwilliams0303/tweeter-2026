@@ -67,3 +67,8 @@
 - Tool: Claude Code
 - Task: Add the server side of get-follower-count: a getFollowerCount service method, a GetFollowerCountLambda handler, and a POST /follower/count endpoint in the SAM template.
 - Review: ✅
+
+## 2026-11-29: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/FollowService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client get followee and follower counts from the server: add getFolloweeCount and getFollowerCount to ServerFacade with a shared private method, and switch the FollowService count methods to them.
+- Review: ✅

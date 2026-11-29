@@ -4,6 +4,7 @@ import {
   PagedItemRequest,
   User,
   UserDto,
+  UserRequest,
 } from "tweeter-shared";
 import { ServerFacade } from "../../network/ServerFacade";
 import { Service } from "./Service";
@@ -59,14 +60,25 @@ export class FollowService implements Service {
     authToken: AuthToken,
     user: User
   ): Promise<number> {
-    return FakeData.instance.getFolloweeCount(user.alias);
+    return this.serverFacade.getFolloweeCount(
+      this.createUserRequest(authToken, user)
+    );
   }
 
   public async getFollowerCount(
     authToken: AuthToken,
     user: User
   ): Promise<number> {
-    return FakeData.instance.getFollowerCount(user.alias);
+    return this.serverFacade.getFollowerCount(
+      this.createUserRequest(authToken, user)
+    );
+  }
+
+  private createUserRequest(authToken: AuthToken, user: User): UserRequest {
+    return {
+      token: authToken.token,
+      user: user.dto,
+    };
   }
 
   public async follow(

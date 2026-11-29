@@ -1,9 +1,11 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import {
+  CountResponse,
   PagedItemRequest,
   PagedItemResponse,
   User,
   UserDto,
+  UserRequest,
 } from "tweeter-shared";
 import { ClientCommunicator } from "./ClientCommunicator";
 
@@ -23,6 +25,14 @@ export class ServerFacade {
     request: PagedItemRequest<UserDto>
   ): Promise<[User[], boolean]> {
     return this.getMoreUsers(request, "/follower/list", "No followers found");
+  }
+
+  public async getFolloweeCount(request: UserRequest): Promise<number> {
+    return this.getCount(request, "/followee/count");
+  }
+
+  public async getFollowerCount(request: UserRequest): Promise<number> {
+    return this.getCount(request, "/follower/count");
   }
 
   private async getMoreUsers(
@@ -45,5 +55,21 @@ export class ServerFacade {
 
     const users = response.items.map((userDto) => User.fromDto(userDto) as User);
     return [users, response.hasMore];
+  }
+
+  private async getCount(
+    request: UserRequest,
+    endpoint: string
+  ): Promise<number> {
+    const response = await this.clientCommunicator.doPost<
+      UserRequest,
+      CountResponse
+    >(request, endpoint);
+
+    if (!response.success) {
+      throw new Error(response.message ?? undefined);
+    }
+
+    return response.count;
   }
 }
