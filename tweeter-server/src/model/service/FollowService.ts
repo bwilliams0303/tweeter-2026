@@ -28,6 +28,14 @@ export class FollowService {
     return FakeData.instance.getFollowerCount(user.alias);
   }
 
+  public async getIsFollowerStatus(
+    token: string,
+    user: UserDto,
+    selectedUser: UserDto
+  ): Promise<boolean> {
+    return FakeData.instance.isFollower();
+  }
+
   private getPageOfUserDtos(
     userAlias: string,
     pageSize: number,

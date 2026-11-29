@@ -72,3 +72,8 @@
 - Tool: Claude Code
 - Task: Make the client get followee and follower counts from the server: add getFolloweeCount and getFollowerCount to ServerFacade with a shared private method, and switch the FollowService count methods to them.
 - Review: ✅
+
+## 2026-11-29: tweeter-shared/src/model/net/request/IsFollowerRequest.ts (new file), tweeter-shared/src/model/net/response/IsFollowerResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/FollowService.ts (modified), tweeter-server/src/lambda/follow/GetIsFollowerStatusLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of the is-follower check: IsFollowerRequest and IsFollowerResponse types, a getIsFollowerStatus service method, a GetIsFollowerStatusLambda handler, and a POST /follow/status endpoint in the SAM template.
+- Review: TODO
