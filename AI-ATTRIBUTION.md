@@ -87,3 +87,8 @@
 - Tool: Claude Code
 - Task: Make the client use the server for the is-follower check, follow and unfollow: add getIsFollowerStatus, follow and unfollow to ServerFacade, switch the FollowService methods to them, and remove the two-second wait and the FakeData import.
 - Review: ✅ Clicked Follow and Unfollow on a user in the local app and confirmed each calls its own endpoint and updates the button and counts.
+
+## 2026-11-29: tweeter-web/src/network/ServerFacade.ts (modified)
+- Tool: Claude Code
+- Task: Move the repeated post-then-check-success logic in ServerFacade into one private method and have getMoreUsers, getCount, getFollowCounts and getIsFollowerStatus use it, without changing any public method.
+- Review: ✅ Confirmed the success check now lives only in postAndCheckSuccess, that all four callers use it, and that no public method signature changed.

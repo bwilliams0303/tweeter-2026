@@ -6,6 +6,8 @@ import {
   IsFollowerResponse,
   PagedItemRequest,
   PagedItemResponse,
+  TweeterRequest,
+  TweeterResponse,
   User,
   UserDto,
   UserRequest,
@@ -41,15 +43,10 @@ export class ServerFacade {
   public async getIsFollowerStatus(
     request: IsFollowerRequest
   ): Promise<boolean> {
-    const response = await this.clientCommunicator.doPost<
+    const response = await this.postAndCheckSuccess<
       IsFollowerRequest,
       IsFollowerResponse
     >(request, "/follow/status");
-
-    if (!response.success) {
-      throw new Error(response.message ?? undefined);
-    }
-
     return response.isFollower;
   }
 
@@ -70,14 +67,10 @@ export class ServerFacade {
     endpoint: string,
     noItemsMessage: string
   ): Promise<[User[], boolean]> {
-    const response = await this.clientCommunicator.doPost<
+    const response = await this.postAndCheckSuccess<
       PagedItemRequest<UserDto>,
       PagedItemResponse<UserDto>
     >(request, endpoint);
-
-    if (!response.success) {
-      throw new Error(response.message ?? undefined);
-    }
 
     if (response.items === null) {
       throw new Error(noItemsMessage);
@@ -91,15 +84,10 @@ export class ServerFacade {
     request: UserRequest,
     endpoint: string
   ): Promise<number> {
-    const response = await this.clientCommunicator.doPost<
+    const response = await this.postAndCheckSuccess<
       UserRequest,
       CountResponse
     >(request, endpoint);
-
-    if (!response.success) {
-      throw new Error(response.message ?? undefined);
-    }
-
     return response.count;
   }
 
@@ -107,15 +95,26 @@ export class ServerFacade {
     request: UserRequest,
     endpoint: string
   ): Promise<[followerCount: number, followeeCount: number]> {
-    const response = await this.clientCommunicator.doPost<
+    const response = await this.postAndCheckSuccess<
       UserRequest,
       FollowCountsResponse
     >(request, endpoint);
+    return [response.followerCount, response.followeeCount];
+  }
+
+  private async postAndCheckSuccess<
+    REQ extends TweeterRequest,
+    RES extends TweeterResponse
+  >(request: REQ, endpoint: string): Promise<RES> {
+    const response = await this.clientCommunicator.doPost<REQ, RES>(
+      request,
+      endpoint
+    );
 
     if (!response.success) {
       throw new Error(response.message ?? undefined);
     }
 
-    return [response.followerCount, response.followeeCount];
+    return response;
   }
 }
