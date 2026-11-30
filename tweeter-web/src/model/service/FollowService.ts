@@ -1,6 +1,5 @@
 import {
   AuthToken,
-  FakeData,
   PagedItemRequest,
   User,
   UserDto,
@@ -53,7 +52,11 @@ export class FollowService implements Service {
     user: User,
     selectedUser: User
   ): Promise<boolean> {
-    return FakeData.instance.isFollower();
+    return this.serverFacade.getIsFollowerStatus({
+      token: authToken.token,
+      user: user.dto,
+      selectedUser: selectedUser.dto,
+    });
   }
 
   public async getFolloweeCount(
@@ -85,29 +88,17 @@ export class FollowService implements Service {
     authToken: AuthToken,
     userToFollow: User
   ): Promise<[followerCount: number, followeeCount: number]> {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    const followerCount = await this.getFollowerCount(authToken, userToFollow);
-    const followeeCount = await this.getFolloweeCount(authToken, userToFollow);
-
-    return [followerCount, followeeCount];
+    return this.serverFacade.follow(
+      this.createUserRequest(authToken, userToFollow)
+    );
   }
 
   public async unfollow(
     authToken: AuthToken,
     userToUnfollow: User
   ): Promise<[followerCount: number, followeeCount: number]> {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    const followerCount = await this.getFollowerCount(
-      authToken,
-      userToUnfollow
+    return this.serverFacade.unfollow(
+      this.createUserRequest(authToken, userToUnfollow)
     );
-    const followeeCount = await this.getFolloweeCount(
-      authToken,
-      userToUnfollow
-    );
-
-    return [followerCount, followeeCount];
   }
 }

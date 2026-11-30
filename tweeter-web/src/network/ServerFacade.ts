@@ -1,6 +1,9 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import {
   CountResponse,
+  FollowCountsResponse,
+  IsFollowerRequest,
+  IsFollowerResponse,
   PagedItemRequest,
   PagedItemResponse,
   User,
@@ -33,6 +36,33 @@ export class ServerFacade {
 
   public async getFollowerCount(request: UserRequest): Promise<number> {
     return this.getCount(request, "/follower/count");
+  }
+
+  public async getIsFollowerStatus(
+    request: IsFollowerRequest
+  ): Promise<boolean> {
+    const response = await this.clientCommunicator.doPost<
+      IsFollowerRequest,
+      IsFollowerResponse
+    >(request, "/follow/status");
+
+    if (!response.success) {
+      throw new Error(response.message ?? undefined);
+    }
+
+    return response.isFollower;
+  }
+
+  public async follow(
+    request: UserRequest
+  ): Promise<[followerCount: number, followeeCount: number]> {
+    return this.getFollowCounts(request, "/follow/create");
+  }
+
+  public async unfollow(
+    request: UserRequest
+  ): Promise<[followerCount: number, followeeCount: number]> {
+    return this.getFollowCounts(request, "/follow/delete");
   }
 
   private async getMoreUsers(
@@ -71,5 +101,21 @@ export class ServerFacade {
     }
 
     return response.count;
+  }
+
+  private async getFollowCounts(
+    request: UserRequest,
+    endpoint: string
+  ): Promise<[followerCount: number, followeeCount: number]> {
+    const response = await this.clientCommunicator.doPost<
+      UserRequest,
+      FollowCountsResponse
+    >(request, endpoint);
+
+    if (!response.success) {
+      throw new Error(response.message ?? undefined);
+    }
+
+    return [response.followerCount, response.followeeCount];
   }
 }

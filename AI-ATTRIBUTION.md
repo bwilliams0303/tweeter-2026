@@ -82,3 +82,8 @@
 - Tool: Claude Code
 - Task: Add the server side of follow and unfollow: a FollowCountsResponse type, follow and unfollow service methods that return the follower and followee counts, FollowLambda and UnfollowLambda handlers, and POST /follow/create and /follow/delete endpoints in the SAM template.
 - Review: TODO
+
+## 2026-11-29: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/FollowService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client use the server for the is-follower check, follow and unfollow: add getIsFollowerStatus, follow and unfollow to ServerFacade, switch the FollowService methods to them, and remove the two-second wait and the FakeData import.
+- Review: TODO
