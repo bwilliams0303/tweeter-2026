@@ -92,3 +92,8 @@
 - Tool: Claude Code
 - Task: Move the repeated post-then-check-success logic in ServerFacade into one private method and have getMoreUsers, getCount, getFollowCounts and getIsFollowerStatus use it, without changing any public method.
 - Review: ✅ Confirmed the success check now lives only in postAndCheckSuccess, that all four callers use it, and that no public method signature changed.
+
+## 2026-11-30: tweeter-shared/src/model/dto/StatusDto.ts (new file), tweeter-shared/src/model/domain/Status.ts (modified), tweeter-shared/src/index.ts (modified), tweeter-web/test/model/domain/Status.test.ts (new file)
+- Tool: Claude Code
+- Task: Add a StatusDto data-transfer interface, a dto getter and a fromDto method on Status, export StatusDto from tweeter-shared, and test the conversions.
+- Review: ✅ Read the dto getter and fromDto, confirmed segments are left out of StatusDto and rebuilt by the constructor, and ran the three new tests with the rest of the suite.
