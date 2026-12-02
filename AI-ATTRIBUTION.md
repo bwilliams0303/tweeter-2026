@@ -127,3 +127,8 @@
 - Tool: Claude Code
 - Task: Add the server side of register and logout: RegisterRequest and LogoutRequest types, register and logout methods on the server UserService with register sharing its user lookup with login, RegisterLambda and LogoutLambda handlers, and POST /user/register and /user/logout endpoints in the SAM template. Tag the no-user errors as "[unauthorized] Invalid alias or password" for login and "[bad-request] Invalid registration" for register so API Gateway maps them to 401 and 400.
 - Review: sent it back once to tag the two error messages, then confirmed both tagged messages match the template's error patterns, ran the compiled register, logout and login handlers with node, and ran sam validate
+
+## 2026-12-01: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/UserService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client use the server for get user, login, register and logout: add getUser, login, register and logout to ServerFacade with login and register sharing one private method that converts the AuthResponse, and switch the UserService methods to the facade, sending the image as base64 and removing the one-second wait and the FakeData import.
+- Review: ✅ Read the shared authenticate method, confirmed nothing in tweeter-web/src imports FakeData, reran the type check, tests and build, and called login, register, getUser and logout on the client UserService in the browser against the deployed endpoints.

@@ -1,12 +1,19 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import {
+  AuthResponse,
+  AuthToken,
   CountResponse,
   FollowCountsResponse,
+  GetUserRequest,
+  GetUserResponse,
   IsFollowerRequest,
   IsFollowerResponse,
+  LoginRequest,
+  LogoutRequest,
   PagedItemRequest,
   PagedItemResponse,
   PostStatusRequest,
+  RegisterRequest,
   Status,
   StatusDto,
   TweeterRequest,
@@ -104,6 +111,29 @@ export class ServerFacade {
     );
   }
 
+  public async getUser(request: GetUserRequest): Promise<User | null> {
+    const response = await this.postAndCheckSuccess<
+      GetUserRequest,
+      GetUserResponse
+    >(request, "/user/get");
+    return User.fromDto(response.user);
+  }
+
+  public async login(request: LoginRequest): Promise<[User, AuthToken]> {
+    return this.authenticate(request, "/user/login");
+  }
+
+  public async register(request: RegisterRequest): Promise<[User, AuthToken]> {
+    return this.authenticate(request, "/user/register");
+  }
+
+  public async logout(request: LogoutRequest): Promise<void> {
+    await this.postAndCheckSuccess<LogoutRequest, TweeterResponse>(
+      request,
+      "/user/logout"
+    );
+  }
+
   private async getMoreItems<ItemDto, Item>(
     request: PagedItemRequest<ItemDto>,
     endpoint: string,
@@ -129,6 +159,20 @@ export class ServerFacade {
 
   private statusFromDto(statusDto: StatusDto): Status {
     return Status.fromDto(statusDto) as Status;
+  }
+
+  private async authenticate<REQ extends TweeterRequest>(
+    request: REQ,
+    endpoint: string
+  ): Promise<[User, AuthToken]> {
+    const response = await this.postAndCheckSuccess<REQ, AuthResponse>(
+      request,
+      endpoint
+    );
+    return [
+      this.userFromDto(response.user),
+      AuthToken.fromDto(response.authToken) as AuthToken,
+    ];
   }
 
   private async getCount(

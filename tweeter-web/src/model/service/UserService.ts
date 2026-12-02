@@ -1,26 +1,30 @@
+// AI-assisted: see AI-ATTRIBUTION.md
 import { Buffer } from "buffer";
-import { AuthToken, FakeData, User } from "tweeter-shared";
+import { AuthToken, User } from "tweeter-shared";
+import { ServerFacade } from "../../network/ServerFacade";
 import { Service } from "./Service";
 
 export class UserService implements Service {
+  private serverFacade = new ServerFacade();
+
   public async getUser(
     authToken: AuthToken,
     alias: string
   ): Promise<User | null> {
-    return FakeData.instance.findUserByAlias(alias);
+    return this.serverFacade.getUser({
+      token: authToken.token,
+      alias: alias,
+    });
   }
 
   public async login(
     alias: string,
     password: string
   ): Promise<[User, AuthToken]> {
-    const user = FakeData.instance.firstUser;
-
-    if (user === null) {
-      throw new Error("Invalid alias or password");
-    }
-
-    return [user, FakeData.instance.authToken];
+    return this.serverFacade.login({
+      alias: alias,
+      password: password,
+    });
   }
 
   public async register(
@@ -34,16 +38,19 @@ export class UserService implements Service {
     const imageStringBase64: string =
       Buffer.from(userImageBytes).toString("base64");
 
-    const user = FakeData.instance.firstUser;
-
-    if (user === null) {
-      throw new Error("Invalid registration");
-    }
-
-    return [user, FakeData.instance.authToken];
+    return this.serverFacade.register({
+      firstName: firstName,
+      lastName: lastName,
+      alias: alias,
+      password: password,
+      userImageBytes: imageStringBase64,
+      imageFileExtension: imageFileExtension,
+    });
   }
 
   public async logout(authToken: AuthToken): Promise<void> {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return this.serverFacade.logout({
+      token: authToken.token,
+    });
   }
 }
