@@ -11,10 +11,31 @@ export class UserService {
     alias: string,
     password: string
   ): Promise<[UserDto, AuthTokenDto]> {
+    return this.getFirstUserAndAuthToken(
+      "[unauthorized] Invalid alias or password"
+    );
+  }
+
+  public async register(
+    firstName: string,
+    lastName: string,
+    alias: string,
+    password: string,
+    userImageBytes: string,
+    imageFileExtension: string
+  ): Promise<[UserDto, AuthTokenDto]> {
+    return this.getFirstUserAndAuthToken("[bad-request] Invalid registration");
+  }
+
+  public async logout(token: string): Promise<void> {}
+
+  private getFirstUserAndAuthToken(
+    noUserMessage: string
+  ): [UserDto, AuthTokenDto] {
     const user = FakeData.instance.firstUser;
 
     if (user === null) {
-      throw new Error("Invalid alias or password");
+      throw new Error(noUserMessage);
     }
 
     return [user.dto, FakeData.instance.authToken.dto];

@@ -14,6 +14,8 @@ export type { IsFollowerRequest } from "./model/net/request/IsFollowerRequest";
 export type { PostStatusRequest } from "./model/net/request/PostStatusRequest";
 export type { GetUserRequest } from "./model/net/request/GetUserRequest";
 export type { LoginRequest } from "./model/net/request/LoginRequest";
+export type { RegisterRequest } from "./model/net/request/RegisterRequest";
+export type { LogoutRequest } from "./model/net/request/LogoutRequest";
 export type { TweeterResponse } from "./model/net/response/TweeterResponse";
 export type { PagedItemResponse } from "./model/net/response/PagedItemResponse";
 export type { CountResponse } from "./model/net/response/CountResponse";

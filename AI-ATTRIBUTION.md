@@ -122,3 +122,8 @@
 - Tool: Claude Code
 - Task: Add the server side of login: an AuthTokenDto with dto and fromDto conversions on AuthToken and tests for them, LoginRequest and AuthResponse types, a login method on the server UserService that returns FakeData's first user and auth token or throws "Invalid alias or password", a LoginLambda handler, and a POST /user/login endpoint in the SAM template.
 - Review: compared the AuthToken dto and fromDto methods and their tests with User's, ran the compiled login handler with node, reran the tests at 7 suites and 25, and ran sam validate
+
+## 2026-12-01: tweeter-shared/src/model/net/request/RegisterRequest.ts (new file), tweeter-shared/src/model/net/request/LogoutRequest.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/UserService.ts (modified), tweeter-server/src/lambda/user/RegisterLambda.ts (new file), tweeter-server/src/lambda/user/LogoutLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of register and logout: RegisterRequest and LogoutRequest types, register and logout methods on the server UserService with register sharing its user lookup with login, RegisterLambda and LogoutLambda handlers, and POST /user/register and /user/logout endpoints in the SAM template. Tag the no-user errors as "[unauthorized] Invalid alias or password" for login and "[bad-request] Invalid registration" for register so API Gateway maps them to 401 and 400.
+- Review: sent it back once to tag the two error messages, then confirmed both tagged messages match the template's error patterns, ran the compiled register, logout and login handlers with node, and ran sam validate
