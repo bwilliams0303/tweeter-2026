@@ -117,3 +117,8 @@
 - Tool: Claude Code
 - Task: Add the server side of get user: GetUserRequest and GetUserResponse types, a server UserService whose getUser looks the alias up in FakeData and returns its dto or null, a GetUserLambda handler, and a POST /user/get endpoint in the SAM template.
 - Review: ✅ Checked both new types and their exports, ran the compiled handler with a real alias and a missing one, and ran sam validate.
+
+## 2026-12-01: tweeter-shared/src/model/dto/AuthTokenDto.ts (new file), tweeter-shared/src/model/domain/AuthToken.ts (modified), tweeter-shared/src/model/net/request/LoginRequest.ts (new file), tweeter-shared/src/model/net/response/AuthResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-web/test/model/domain/AuthToken.test.ts (new file), tweeter-server/src/model/service/UserService.ts (modified), tweeter-server/src/lambda/user/LoginLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of login: an AuthTokenDto with dto and fromDto conversions on AuthToken and tests for them, LoginRequest and AuthResponse types, a login method on the server UserService that returns FakeData's first user and auth token or throws "Invalid alias or password", a LoginLambda handler, and a POST /user/login endpoint in the SAM template.
+- Review: compared the AuthToken dto and fromDto methods and their tests with User's, ran the compiled login handler with node, reran the tests at 7 suites and 25, and ran sam validate
