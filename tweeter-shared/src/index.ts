@@ -10,6 +10,7 @@ export type { TweeterRequest } from "./model/net/request/TweeterRequest";
 export type { PagedItemRequest } from "./model/net/request/PagedItemRequest";
 export type { UserRequest } from "./model/net/request/UserRequest";
 export type { IsFollowerRequest } from "./model/net/request/IsFollowerRequest";
+export type { PostStatusRequest } from "./model/net/request/PostStatusRequest";
 export type { TweeterResponse } from "./model/net/response/TweeterResponse";
 export type { PagedItemResponse } from "./model/net/response/PagedItemResponse";
 export type { CountResponse } from "./model/net/response/CountResponse";

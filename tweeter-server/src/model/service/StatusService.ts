@@ -20,6 +20,8 @@ export class StatusService {
     return this.getPageOfStatusDtos(pageSize, lastItem);
   }
 
+  public async postStatus(token: string, newStatus: StatusDto): Promise<void> {}
+
   private getPageOfStatusDtos(
     pageSize: number,
     lastItem: StatusDto | null

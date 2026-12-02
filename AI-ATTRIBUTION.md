@@ -102,3 +102,8 @@
 - Tool: Claude Code
 - Task: Add the server side of the story and feed pages: a StatusService whose loadMoreStoryItems and loadMoreFeedItems share one private paging method, GetStoryLambda and GetFeedLambda handlers, and POST /status/story and /status/feed endpoints in the SAM template.
 - Review: ✅ Confirmed story and feed share getPageOfStatusDtos, paged both compiled handlers to the end with node (44 statuses, no repeats), and ran sam validate.
+
+## 2026-12-01: tweeter-shared/src/model/net/request/PostStatusRequest.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/StatusService.ts (modified), tweeter-server/src/lambda/status/PostStatusLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of posting a status: a PostStatusRequest type, a postStatus service method that accepts the status without storing it, a PostStatusLambda handler that reports success, and a POST /status/post endpoint in the SAM template.
+- Review: ✅ Checke dPostStatusRequest and its export confirmed postStatus stores nothing and does not wait ran the compiled handler with node, an d ran sam validate
