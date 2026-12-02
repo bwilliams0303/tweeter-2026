@@ -6,6 +6,9 @@ import {
   IsFollowerResponse,
   PagedItemRequest,
   PagedItemResponse,
+  PostStatusRequest,
+  Status,
+  StatusDto,
   TweeterRequest,
   TweeterResponse,
   User,
@@ -23,13 +26,23 @@ export class ServerFacade {
   public async getMoreFollowees(
     request: PagedItemRequest<UserDto>
   ): Promise<[User[], boolean]> {
-    return this.getMoreUsers(request, "/followee/list", "No followees found");
+    return this.getMoreItems(
+      request,
+      "/followee/list",
+      "No followees found",
+      this.userFromDto
+    );
   }
 
   public async getMoreFollowers(
     request: PagedItemRequest<UserDto>
   ): Promise<[User[], boolean]> {
-    return this.getMoreUsers(request, "/follower/list", "No followers found");
+    return this.getMoreItems(
+      request,
+      "/follower/list",
+      "No followers found",
+      this.userFromDto
+    );
   }
 
   public async getFolloweeCount(request: UserRequest): Promise<number> {
@@ -62,22 +75,60 @@ export class ServerFacade {
     return this.getFollowCounts(request, "/follow/delete");
   }
 
-  private async getMoreUsers(
-    request: PagedItemRequest<UserDto>,
+  public async getMoreStoryItems(
+    request: PagedItemRequest<StatusDto>
+  ): Promise<[Status[], boolean]> {
+    return this.getMoreItems(
+      request,
+      "/status/story",
+      "No story items found",
+      this.statusFromDto
+    );
+  }
+
+  public async getMoreFeedItems(
+    request: PagedItemRequest<StatusDto>
+  ): Promise<[Status[], boolean]> {
+    return this.getMoreItems(
+      request,
+      "/status/feed",
+      "No feed items found",
+      this.statusFromDto
+    );
+  }
+
+  public async postStatus(request: PostStatusRequest): Promise<void> {
+    await this.postAndCheckSuccess<PostStatusRequest, TweeterResponse>(
+      request,
+      "/status/post"
+    );
+  }
+
+  private async getMoreItems<ItemDto, Item>(
+    request: PagedItemRequest<ItemDto>,
     endpoint: string,
-    noItemsMessage: string
-  ): Promise<[User[], boolean]> {
+    noItemsMessage: string,
+    convertFromDto: (itemDto: ItemDto) => Item
+  ): Promise<[Item[], boolean]> {
     const response = await this.postAndCheckSuccess<
-      PagedItemRequest<UserDto>,
-      PagedItemResponse<UserDto>
+      PagedItemRequest<ItemDto>,
+      PagedItemResponse<ItemDto>
     >(request, endpoint);
 
     if (response.items === null) {
       throw new Error(noItemsMessage);
     }
 
-    const users = response.items.map((userDto) => User.fromDto(userDto) as User);
-    return [users, response.hasMore];
+    const items = response.items.map(convertFromDto);
+    return [items, response.hasMore];
+  }
+
+  private userFromDto(userDto: UserDto): User {
+    return User.fromDto(userDto) as User;
+  }
+
+  private statusFromDto(statusDto: StatusDto): Status {
+    return Status.fromDto(statusDto) as Status;
   }
 
   private async getCount(

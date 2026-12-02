@@ -1,14 +1,20 @@
-import { AuthToken, FakeData, Status } from "tweeter-shared";
+// AI-assisted: see AI-ATTRIBUTION.md
+import { AuthToken, PagedItemRequest, Status, StatusDto } from "tweeter-shared";
+import { ServerFacade } from "../../network/ServerFacade";
 import { Service } from "./Service";
 
 export class StatusService implements Service {
+  private serverFacade = new ServerFacade();
+
   public async loadMoreFeedItems(
     authToken: AuthToken,
     userAlias: string,
     pageSize: number,
     lastItem: Status | null
   ): Promise<[Status[], boolean]> {
-    return FakeData.instance.getPageOfStatuses(lastItem, pageSize);
+    return this.serverFacade.getMoreFeedItems(
+      this.createPagedStatusRequest(authToken, userAlias, pageSize, lastItem)
+    );
   }
 
   public async loadMoreStoryItems(
@@ -17,13 +23,32 @@ export class StatusService implements Service {
     pageSize: number,
     lastItem: Status | null
   ): Promise<[Status[], boolean]> {
-    return FakeData.instance.getPageOfStatuses(lastItem, pageSize);
+    return this.serverFacade.getMoreStoryItems(
+      this.createPagedStatusRequest(authToken, userAlias, pageSize, lastItem)
+    );
+  }
+
+  private createPagedStatusRequest(
+    authToken: AuthToken,
+    userAlias: string,
+    pageSize: number,
+    lastItem: Status | null
+  ): PagedItemRequest<StatusDto> {
+    return {
+      token: authToken.token,
+      userAlias: userAlias,
+      pageSize: pageSize,
+      lastItem: lastItem === null ? null : lastItem.dto,
+    };
   }
 
   public async postStatus(
     authToken: AuthToken,
     newStatus: Status
   ): Promise<void> {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    return this.serverFacade.postStatus({
+      token: authToken.token,
+      newStatus: newStatus.dto,
+    });
   }
 }

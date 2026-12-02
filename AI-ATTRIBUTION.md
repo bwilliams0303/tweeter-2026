@@ -107,3 +107,8 @@
 - Tool: Claude Code
 - Task: Add the server side of posting a status: a PostStatusRequest type, a postStatus service method that accepts the status without storing it, a PostStatusLambda handler that reports success, and a POST /status/post endpoint in the SAM template.
 - Review: ✅ Checke dPostStatusRequest and its export confirmed postStatus stores nothing and does not wait ran the compiled handler with node, an d ran sam validate
+
+## 2026-12-01: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/StatusService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client use the server for the story, feed and post-status calls: add getMoreStoryItems, getMoreFeedItems and postStatus to ServerFacade, generalize getMoreUsers into a getMoreItems method shared by users and statuses, and switch the StatusService methods to the facade, removing the two-second wait and the FakeData import.
+- Review: TODO
