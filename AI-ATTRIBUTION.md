@@ -112,3 +112,8 @@
 - Tool: Claude Code
 - Task: Make the client use the server for the story, feed and post-status calls: add getMoreStoryItems, getMoreFeedItems and postStatus to ServerFacade, generalize getMoreUsers into a getMoreItems method shared by users and statuses, and switch the StatusService methods to the facade, removing the two-second wait and the FakeData import.
 - Review: ✅ Read the shared getMoreItems paging method and both converters, reran the type check, tests and build, and loaded the feed and story and posted a status in the browser against the deployed endpoints.
+
+## 2026-12-01: tweeter-shared/src/model/net/request/GetUserRequest.ts (new file), tweeter-shared/src/model/net/response/GetUserResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/UserService.ts (new file), tweeter-server/src/lambda/user/GetUserLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of get user: GetUserRequest and GetUserResponse types, a server UserService whose getUser looks the alias up in FakeData and returns its dto or null, a GetUserLambda handler, and a POST /user/get endpoint in the SAM template.
+- Review: ✅ Checked both new types and their exports, ran the compiled handler with a real alias and a missing one, and ran sam validate.
