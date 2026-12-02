@@ -137,3 +137,8 @@
 - Tool: Claude Code
 - Task: Add integration tests that call the deployed server through ServerFacade for register, getMoreFollowers and getFollowerCount, asserting on types and shape, and install isomorphic-fetch as a dev dependency of tweeter-web so fetch exists in Jest's jsdom environment.
 - Review: approved the isomorphic-fetch dependency before it was installed, read the three tests to confirm they use no mocks, checked the lock file only gained that packages dependencies, and reran the tests at 8 suites and 28 against the live server.
+
+## 2026-12-01: tweeter-web/test/model/service/StatusService.test.ts (new file)
+- Tool: Claude Code
+- Task: Add an integration test that calls the client StatusService's loadMoreStoryItems for @allen against the deployed server with a real AuthToken and no mocks, checking that it returns a page of Status objects with a post, a User and a timestamp, and a boolean for whether there are more.
+- Review: TODO
