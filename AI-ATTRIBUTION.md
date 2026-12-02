@@ -87,3 +87,48 @@
 - Tool: Claude Code
 - Task: Make the client use the server for the is-follower check, follow and unfollow: add getIsFollowerStatus, follow and unfollow to ServerFacade, switch the FollowService methods to them, and remove the two-second wait and the FakeData import.
 - Review: ✅ Clicked Follow and Unfollow on a user in the local app and confirmed each calls its own endpoint and updates the button and counts.
+
+## 2026-11-29: tweeter-web/src/network/ServerFacade.ts (modified)
+- Tool: Claude Code
+- Task: Move the repeated post-then-check-success logic in ServerFacade into one private method and have getMoreUsers, getCount, getFollowCounts and getIsFollowerStatus use it, without changing any public method.
+- Review: ✅ Confirmed the success check now lives only in postAndCheckSuccess, that all four callers use it, and that no public method signature changed.
+
+## 2026-11-30: tweeter-shared/src/model/dto/StatusDto.ts (new file), tweeter-shared/src/model/domain/Status.ts (modified), tweeter-shared/src/index.ts (modified), tweeter-web/test/model/domain/Status.test.ts (new file)
+- Tool: Claude Code
+- Task: Add a StatusDto data-transfer interface, a dto getter and a fromDto method on Status, export StatusDto from tweeter-shared, and test the conversions.
+- Review: ✅ Read the dto getter and fromDto, confirmed segments are left out of StatusDto and rebuilt by the constructor, and ran the three new tests with the rest of the suite.
+
+## 2026-11-30: tweeter-server/src/model/service/StatusService.ts (new file), tweeter-server/src/lambda/status/GetStoryLambda.ts (new file), tweeter-server/src/lambda/status/GetFeedLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of the story and feed pages: a StatusService whose loadMoreStoryItems and loadMoreFeedItems share one private paging method, GetStoryLambda and GetFeedLambda handlers, and POST /status/story and /status/feed endpoints in the SAM template.
+- Review: ✅ Confirmed story and feed share getPageOfStatusDtos, paged both compiled handlers to the end with node (44 statuses, no repeats), and ran sam validate.
+
+## 2026-12-01: tweeter-shared/src/model/net/request/PostStatusRequest.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/StatusService.ts (modified), tweeter-server/src/lambda/status/PostStatusLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of posting a status: a PostStatusRequest type, a postStatus service method that accepts the status without storing it, a PostStatusLambda handler that reports success, and a POST /status/post endpoint in the SAM template.
+- Review: ✅ Checke dPostStatusRequest and its export confirmed postStatus stores nothing and does not wait ran the compiled handler with node, an d ran sam validate
+
+## 2026-12-01: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/StatusService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client use the server for the story, feed and post-status calls: add getMoreStoryItems, getMoreFeedItems and postStatus to ServerFacade, generalize getMoreUsers into a getMoreItems method shared by users and statuses, and switch the StatusService methods to the facade, removing the two-second wait and the FakeData import.
+- Review: ✅ Read the shared getMoreItems paging method and both converters, reran the type check, tests and build, and loaded the feed and story and posted a status in the browser against the deployed endpoints.
+
+## 2026-12-01: tweeter-shared/src/model/net/request/GetUserRequest.ts (new file), tweeter-shared/src/model/net/response/GetUserResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/UserService.ts (new file), tweeter-server/src/lambda/user/GetUserLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of get user: GetUserRequest and GetUserResponse types, a server UserService whose getUser looks the alias up in FakeData and returns its dto or null, a GetUserLambda handler, and a POST /user/get endpoint in the SAM template.
+- Review: ✅ Checked both new types and their exports, ran the compiled handler with a real alias and a missing one, and ran sam validate.
+
+## 2026-12-01: tweeter-shared/src/model/dto/AuthTokenDto.ts (new file), tweeter-shared/src/model/domain/AuthToken.ts (modified), tweeter-shared/src/model/net/request/LoginRequest.ts (new file), tweeter-shared/src/model/net/response/AuthResponse.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-web/test/model/domain/AuthToken.test.ts (new file), tweeter-server/src/model/service/UserService.ts (modified), tweeter-server/src/lambda/user/LoginLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of login: an AuthTokenDto with dto and fromDto conversions on AuthToken and tests for them, LoginRequest and AuthResponse types, a login method on the server UserService that returns FakeData's first user and auth token or throws "Invalid alias or password", a LoginLambda handler, and a POST /user/login endpoint in the SAM template.
+- Review: compared the AuthToken dto and fromDto methods and their tests with User's, ran the compiled login handler with node, reran the tests at 7 suites and 25, and ran sam validate
+
+## 2026-12-01: tweeter-shared/src/model/net/request/RegisterRequest.ts (new file), tweeter-shared/src/model/net/request/LogoutRequest.ts (new file), tweeter-shared/src/index.ts (modified), tweeter-server/src/model/service/UserService.ts (modified), tweeter-server/src/lambda/user/RegisterLambda.ts (new file), tweeter-server/src/lambda/user/LogoutLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of register and logout: RegisterRequest and LogoutRequest types, register and logout methods on the server UserService with register sharing its user lookup with login, RegisterLambda and LogoutLambda handlers, and POST /user/register and /user/logout endpoints in the SAM template. Tag the no-user errors as "[unauthorized] Invalid alias or password" for login and "[bad-request] Invalid registration" for register so API Gateway maps them to 401 and 400.
+- Review: sent it back once to tag the two error messages, then confirmed both tagged messages match the template's error patterns, ran the compiled register, logout and login handlers with node, and ran sam validate
+
+## 2026-12-01: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/UserService.ts (modified)
+- Tool: Claude Code
+- Task: Make the client use the server for get user, login, register and logout: add getUser, login, register and logout to ServerFacade with login and register sharing one private method that converts the AuthResponse, and switch the UserService methods to the facade, sending the image as base64 and removing the one-second wait and the FakeData import.
+- Review: ✅ Read the shared authenticate method, confirmed nothing in tweeter-web/src imports FakeData, reran the type check, tests and build, and called login, register, getUser and logout on the client UserService in the browser against the deployed endpoints.
