@@ -132,3 +132,8 @@
 - Tool: Claude Code
 - Task: Make the client use the server for get user, login, register and logout: add getUser, login, register and logout to ServerFacade with login and register sharing one private method that converts the AuthResponse, and switch the UserService methods to the facade, sending the image as base64 and removing the one-second wait and the FakeData import.
 - Review: ✅ Read the shared authenticate method, confirmed nothing in tweeter-web/src imports FakeData, reran the type check, tests and build, and called login, register, getUser and logout on the client UserService in the browser against the deployed endpoints.
+
+## 2026-12-01: tweeter-web/test/network/ServerFacade.test.ts (new file), tweeter-web/package.json (modified), package-lock.json (modified)
+- Tool: Claude Code
+- Task: Add integration tests that call the deployed server through ServerFacade for register, getMoreFollowers and getFollowerCount, asserting on types and shape, and install isomorphic-fetch as a dev dependency of tweeter-web so fetch exists in Jest's jsdom environment.
+- Review: approved the isomorphic-fetch dependency before it was installed, read the three tests to confirm they use no mocks, checked the lock file only gained that packages dependencies, and reran the tests at 8 suites and 28 against the live server.
