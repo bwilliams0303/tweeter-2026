@@ -97,3 +97,8 @@
 - Tool: Claude Code
 - Task: Add a StatusDto data-transfer interface, a dto getter and a fromDto method on Status, export StatusDto from tweeter-shared, and test the conversions.
 - Review: ✅ Read the dto getter and fromDto, confirmed segments are left out of StatusDto and rebuilt by the constructor, and ran the three new tests with the rest of the suite.
+
+## 2026-11-30: tweeter-server/src/model/service/StatusService.ts (new file), tweeter-server/src/lambda/status/GetStoryLambda.ts (new file), tweeter-server/src/lambda/status/GetFeedLambda.ts (new file), tweeter-server/template.yaml (modified)
+- Tool: Claude Code
+- Task: Add the server side of the story and feed pages: a StatusService whose loadMoreStoryItems and loadMoreFeedItems share one private paging method, GetStoryLambda and GetFeedLambda handlers, and POST /status/story and /status/feed endpoints in the SAM template.
+- Review: ✅ Confirmed story and feed share getPageOfStatusDtos, paged both compiled handlers to the end with node (44 statuses, no repeats), and ran sam validate.
