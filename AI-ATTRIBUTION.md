@@ -111,4 +111,4 @@
 ## 2026-12-01: tweeter-web/src/network/ServerFacade.ts (modified), tweeter-web/src/model/service/StatusService.ts (modified)
 - Tool: Claude Code
 - Task: Make the client use the server for the story, feed and post-status calls: add getMoreStoryItems, getMoreFeedItems and postStatus to ServerFacade, generalize getMoreUsers into a getMoreItems method shared by users and statuses, and switch the StatusService methods to the facade, removing the two-second wait and the FakeData import.
-- Review: TODO
+- Review: ✅ Read the shared getMoreItems paging method and both converters, reran the type check, tests and build, and loaded the feed and story and posted a status in the browser against the deployed endpoints.
