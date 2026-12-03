@@ -142,3 +142,8 @@
 - Tool: Claude Code
 - Task: Add an integration test that calls the client StatusService's loadMoreStoryItems for @allen against the deployed server with a real AuthToken and no mocks, checking that it returns a page of Status objects with a post, a User and a timestamp, and a boolean for whether there are more.
 - Review: ✅ Read the test to confirm it uses the real StatusService with no mocks, then reran the type check, the full test run (9 suites, 29 tests) and the build.
+
+## 2026-12-02: tweeter-server/src/lambda/RequestValidation.ts (new file) and the seven follow Lambdas in tweeter-server/src/lambda/follow/
+- Tool: Claude Code
+- Task: Make the followee list, follower list, followee count, follower count, follow status, follow and unfollow Lambdas throw an Error whose message starts with "[bad-request]" when a required request field is missing or empty, with the check in one shared module so API Gateway maps it to a 400.
+- Review: TODO
