@@ -146,4 +146,4 @@
 ## 2026-12-02: tweeter-server/src/lambda/RequestValidation.ts (new file) and the seven follow Lambdas in tweeter-server/src/lambda/follow/
 - Tool: Claude Code
 - Task: Make the followee list, follower list, followee count, follower count, follow status, follow and unfollow Lambdas throw an Error whose message starts with "[bad-request]" when a required request field is missing or empty, with the check in one shared module so API Gateway maps it to a 400.
-- Review: TODO
+- Review: ✅ Read the validation module and the seven handler changes, rebuilt the server, and ran each handler locally with a good request and a request missing a field to confirm the [bad-request] error.
