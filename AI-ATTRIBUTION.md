@@ -132,3 +132,23 @@
 - Tool: Claude Code
 - Task: Make the client use the server for get user, login, register and logout: add getUser, login, register and logout to ServerFacade with login and register sharing one private method that converts the AuthResponse, and switch the UserService methods to the facade, sending the image as base64 and removing the one-second wait and the FakeData import.
 - Review: ✅ Read the shared authenticate method, confirmed nothing in tweeter-web/src imports FakeData, reran the type check, tests and build, and called login, register, getUser and logout on the client UserService in the browser against the deployed endpoints.
+
+## 2026-12-01: tweeter-web/test/network/ServerFacade.test.ts (new file), tweeter-web/package.json (modified), package-lock.json (modified)
+- Tool: Claude Code
+- Task: Add integration tests that call the deployed server through ServerFacade for register, getMoreFollowers and getFollowerCount, asserting on types and shape, and install isomorphic-fetch as a dev dependency of tweeter-web so fetch exists in Jest's jsdom environment.
+- Review: approved the isomorphic-fetch dependency before it was installed, read the three tests to confirm they use no mocks, checked the lock file only gained that packages dependencies, and reran the tests at 8 suites and 28 against the live server.
+
+## 2026-12-01: tweeter-web/test/model/service/StatusService.test.ts (new file)
+- Tool: Claude Code
+- Task: Add an integration test that calls the client StatusService's loadMoreStoryItems for @allen against the deployed server with a real AuthToken and no mocks, checking that it returns a page of Status objects with a post, a User and a timestamp, and a boolean for whether there are more.
+- Review: ✅ Read the test to confirm it uses the real StatusService with no mocks, then reran the type check, the full test run (9 suites, 29 tests) and the build.
+
+## 2026-12-02: tweeter-server/src/lambda/RequestValidation.ts (new file) and the seven follow Lambdas in tweeter-server/src/lambda/follow/
+- Tool: Claude Code
+- Task: Make the followee list, follower list, followee count, follower count, follow status, follow and unfollow Lambdas throw an Error whose message starts with "[bad-request]" when a required request field is missing or empty, with the check in one shared module so API Gateway maps it to a 400.
+- Review: ✅ Read the validation module and the seven handler changes, rebuilt the server, and ran each handler locally with a good request and a request missing a field to confirm the [bad-request] error.
+
+## 2026-12-02: tweeter-server/src/lambda/RequestValidation.ts and the status and user Lambdas in tweeter-server/src/lambda/status/ and tweeter-server/src/lambda/user/
+- Tool: Claude Code
+- Task: Add validators for PostStatusRequest, GetUserRequest, LoginRequest, RegisterRequest and LogoutRequest to RequestValidation.ts, reuse validatePagedItemRequest for story and feed, and call them as the first line of the story, feed, post status, get user, login, register and logout Lambdas so a missing or empty required field throws "[bad-request] Missing required field(s): ..." and maps to a 400.
+- Review: ✅ Read the five new validators and the seven handler changes, rebuilt the server, and ran each handler locally with a good request and a request missing a field to confirm the [bad-request] error.
