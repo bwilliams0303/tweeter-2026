@@ -1,10 +1,13 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import { AuthResponse, RegisterRequest } from "tweeter-shared";
 import { UserService } from "../../model/service/UserService";
+import { validateRegisterRequest } from "../RequestValidation";
 
 export const handler = async (
   request: RegisterRequest
 ): Promise<AuthResponse> => {
+  validateRegisterRequest(request);
+
   const userService = new UserService();
   const [user, authToken] = await userService.register(
     request.firstName,

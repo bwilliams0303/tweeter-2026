@@ -147,3 +147,8 @@
 - Tool: Claude Code
 - Task: Make the followee list, follower list, followee count, follower count, follow status, follow and unfollow Lambdas throw an Error whose message starts with "[bad-request]" when a required request field is missing or empty, with the check in one shared module so API Gateway maps it to a 400.
 - Review: ✅ Read the validation module and the seven handler changes, rebuilt the server, and ran each handler locally with a good request and a request missing a field to confirm the [bad-request] error.
+
+## 2026-12-02: tweeter-server/src/lambda/RequestValidation.ts and the status and user Lambdas in tweeter-server/src/lambda/status/ and tweeter-server/src/lambda/user/
+- Tool: Claude Code
+- Task: Add validators for PostStatusRequest, GetUserRequest, LoginRequest, RegisterRequest and LogoutRequest to RequestValidation.ts, reuse validatePagedItemRequest for story and feed, and call them as the first line of the story, feed, post status, get user, login, register and logout Lambdas so a missing or empty required field throws "[bad-request] Missing required field(s): ..." and maps to a 400.
+- Review: ✅ Read the five new validators and the seven handler changes, rebuilt the server, and ran each handler locally with a good request and a request missing a field to confirm the [bad-request] error.

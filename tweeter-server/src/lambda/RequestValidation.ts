@@ -1,7 +1,12 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import {
+  GetUserRequest,
   IsFollowerRequest,
+  LoginRequest,
+  LogoutRequest,
   PagedItemRequest,
+  PostStatusRequest,
+  RegisterRequest,
   UserRequest,
 } from "tweeter-shared";
 
@@ -35,4 +40,31 @@ export const validateUserRequest = (request: UserRequest): void => {
 
 export const validateIsFollowerRequest = (request: IsFollowerRequest): void => {
   validateRequiredFields(request, ["token", "user", "selectedUser"]);
+};
+
+export const validatePostStatusRequest = (request: PostStatusRequest): void => {
+  validateRequiredFields(request, ["token", "newStatus"]);
+};
+
+export const validateGetUserRequest = (request: GetUserRequest): void => {
+  validateRequiredFields(request, ["token", "alias"]);
+};
+
+export const validateLoginRequest = (request: LoginRequest): void => {
+  validateRequiredFields(request, ["alias", "password"]);
+};
+
+export const validateRegisterRequest = (request: RegisterRequest): void => {
+  validateRequiredFields(request, [
+    "firstName",
+    "lastName",
+    "alias",
+    "password",
+    "userImageBytes",
+    "imageFileExtension",
+  ]);
+};
+
+export const validateLogoutRequest = (request: LogoutRequest): void => {
+  validateRequiredFields(request, ["token"]);
 };
