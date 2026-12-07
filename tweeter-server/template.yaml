@@ -83,6 +83,13 @@ Resources:
         paths:
           /followee/list:
             post:
+              summary: Get followees
+              description: >-
+                Returns one page of the users that the user with userAlias
+                follows. The body must contain token, userAlias and pageSize,
+                plus lastItem (the last user of the previous page, or null for
+                the first page); it returns success, message, items and hasMore,
+                and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -96,6 +103,13 @@ Resources:
 
           /follower/list:
             post:
+              summary: Get followers
+              description: >-
+                Returns one page of the users who follow the user with
+                userAlias. The body must contain token, userAlias and pageSize,
+                plus lastItem (the last user of the previous page, or null for
+                the first page); it returns success, message, items and hasMore,
+                and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -109,6 +123,11 @@ Resources:
 
           /followee/count:
             post:
+              summary: Get followee count
+              description: >-
+                Returns how many users the given user follows. The body must
+                contain token and user; it returns success, message and count,
+                and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -122,6 +141,11 @@ Resources:
 
           /follower/count:
             post:
+              summary: Get follower count
+              description: >-
+                Returns how many users follow the given user. The body must
+                contain token and user; it returns success, message and count,
+                and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -135,6 +159,11 @@ Resources:
 
           /follow/status:
             post:
+              summary: Get follow status
+              description: >-
+                Reports whether user follows selectedUser. The body must contain
+                token, user and selectedUser; it returns success, message and
+                isFollower, and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -148,6 +177,12 @@ Resources:
 
           /follow/create:
             post:
+              summary: Follow a user
+              description: >-
+                Makes the signed-in user follow the given user and returns that
+                user's updated counts. The body must contain token and user (the
+                user to follow); it returns success, message, followerCount and
+                followeeCount, and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -161,6 +196,13 @@ Resources:
 
           /follow/delete:
             post:
+              summary: Unfollow a user
+              description: >-
+                Makes the signed-in user stop following the given user and
+                returns that user's updated counts. The body must contain token
+                and user (the user to unfollow); it returns success, message,
+                followerCount and followeeCount, and a missing required field
+                returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -174,6 +216,13 @@ Resources:
 
           /status/story:
             post:
+              summary: Get story
+              description: >-
+                Returns one page of the statuses posted by the user with
+                userAlias. The body must contain token, userAlias and pageSize,
+                plus lastItem (the last status of the previous page, or null for
+                the first page); it returns success, message, items and hasMore,
+                and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -187,6 +236,14 @@ Resources:
 
           /status/feed:
             post:
+              summary: Get feed
+              description: >-
+                Returns one page of the statuses posted by the users that the
+                user with userAlias follows. The body must contain token,
+                userAlias and pageSize, plus lastItem (the last status of the
+                previous page, or null for the first page); it returns success,
+                message, items and hasMore, and a missing required field returns
+                a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -200,6 +257,12 @@ Resources:
 
           /status/post:
             post:
+              summary: Post a status
+              description: >-
+                Posts a new status for the signed-in user. The body must contain
+                token and newStatus (a status with post, user and timestamp); it
+                returns success and message, and a missing required field
+                returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -213,6 +276,11 @@ Resources:
 
           /user/get:
             post:
+              summary: Get user
+              description: >-
+                Looks up a user by alias. The body must contain token and alias;
+                it returns success, message and user, which is null when no user
+                has that alias, and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -226,6 +294,12 @@ Resources:
 
           /user/login:
             post:
+              summary: Log in
+              description: >-
+                Signs a user in. The body must contain alias and password; it
+                returns success, message, user and authToken (with token and
+                timestamp), a missing required field returns a 400, and an
+                invalid alias or password returns a 401.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -239,6 +313,13 @@ Resources:
 
           /user/register:
             post:
+              summary: Register a user
+              description: >-
+                Creates a new user and signs them in. The body must contain
+                firstName, lastName, alias, password, userImageBytes (the
+                profile image as a base64 string) and imageFileExtension; it
+                returns success, message, user and authToken (with token and
+                timestamp), and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:
@@ -252,6 +333,11 @@ Resources:
 
           /user/logout:
             post:
+              summary: Log out
+              description: >-
+                Signs the user out by ending the session for the given auth
+                token. The body must contain token; it returns success and
+                message, and a missing required field returns a 400.
               consumes: *commonConsumes
               produces: *commonProduces
               x-amazon-apigateway-integration:

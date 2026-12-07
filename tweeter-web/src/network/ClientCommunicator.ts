@@ -24,6 +24,10 @@ export class ClientCommunicator {
     }
 
     const errorBody: { errorMessage: string } = await httpResponse.json();
-    throw new Error(errorBody.errorMessage);
+    throw new Error(this.removeErrorTag(errorBody.errorMessage));
+  }
+
+  private removeErrorTag(errorMessage: string): string {
+    return errorMessage.replace(/^\[[a-z-]+\]\s*/, "");
   }
 }

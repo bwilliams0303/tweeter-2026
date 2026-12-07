@@ -152,3 +152,13 @@
 - Tool: Claude Code
 - Task: Add validators for PostStatusRequest, GetUserRequest, LoginRequest, RegisterRequest and LogoutRequest to RequestValidation.ts, reuse validatePagedItemRequest for story and feed, and call them as the first line of the story, feed, post status, get user, login, register and logout Lambdas so a missing or empty required field throws "[bad-request] Missing required field(s): ..." and maps to a 400.
 - Review: ✅ Read the five new validators and the seven handler changes, rebuilt the server, and ran each handler locally with a good request and a request missing a field to confirm the [bad-request] error.
+
+## 2026-12-02: tweeter-web/src/network/ClientCommunicator.ts
+- Tool: Claude Code
+- Task: Make ClientCommunicator remove a leading bracketed tag such as "[bad-request] ", "[unauthorized] " or "[internal-server-error] " from the server's errorMessage before throwing, so the user sees only the sentence, and leave untagged messages unchanged.
+- Review: ✅ Read the change, called the deployed server through ClientCommunicator to confirm a 400 comes back without its tag and a good request still succeeds, and reran the type check, tests and build.
+
+## 2026-12-02: tweeter-server/template.yaml
+- Tool: Claude Code
+- Task: Add a summary and a description to each of the fourteen POST methods in the swagger definition, with field names taken from the tweeter-shared request and response types, saying what each endpoint does, what the request body must contain, what comes back, and that a missing required field returns a 400.
+- Review: ✅ Read all fourteen summaries and descriptions against the request and response fields, confirmed the diff only adds lines, and reran sam validate with and without --lint.
